@@ -1,0 +1,14 @@
+{
+  "next_id": 4,
+  "history": [
+    {
+      "id": 3,
+      "user_id": 1,
+      "song_id": 1,
+      "title": "Mother '93 Live",
+      "artist": "Danzig",
+      "origin": "server",
+      "played_at": "2025-11-25T22:28:10.833753"
+    }
+  ]
+}

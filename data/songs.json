@@ -1,0 +1,11 @@
+{
+  "next_id": 2,
+  "songs": [
+    {
+      "id": 1,
+      "title": "Mother '93 Live",
+      "artist": "Danzig",
+      "filename": "danzig_mother_93_live.mp3"
+    }
+  ]
+}

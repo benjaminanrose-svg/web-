@@ -1,0 +1,17 @@
+{
+  "next_id": 13,
+  "playlists": [
+    {
+      "id": 9,
+      "user_id": 1,
+      "name": "jaja",
+      "song_ids": []
+    },
+    {
+      "id": 12,
+      "user_id": 1,
+      "name": "jaja",
+      "song_ids": []
+    }
+  ]
+}

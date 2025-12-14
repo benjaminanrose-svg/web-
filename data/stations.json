@@ -1,0 +1,10 @@
+{
+  "stations": [
+    {
+      "name": "RockFM",
+      "song_title": "Mother",
+      "song_artist": "Danzig",
+      "active": false
+    }
+  ]
+}

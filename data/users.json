@@ -1,0 +1,126 @@
+{
+  "next_id": 9,
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "email": "admin@example.com",
+      "password_hash": "$2b$12$e5BbmAd11/4x1pwiIZPwj.oA3zuPBP65swIvLCPTuXmDofZ94yayi",
+      "roles": [
+        "master"
+      ],
+      "name": "Administrador",
+      "avatar_url": null,
+      "preferences": {
+        "language": "es",
+        "notifications": true
+      },
+      "created_at": "2025-11-03T03:22:34.955935"
+    },
+    {
+      "id": 2,
+      "username": "benjamin",
+      "email": "benjamin.creoescorp@gmail.com",
+      "password_hash": "$2b$12$3eJBUKhbt/yevVRKYcPAwe.mu3M4J02dba37hDKyMfiv.0b5Mus6K",
+      "roles": [
+        "client"
+      ],
+      "name": "benjamin",
+      "avatar_url": null,
+      "preferences": {
+        "language": "es",
+        "notifications": true
+      }
+    },
+    {
+      "id": 3,
+      "username": "Adminn",
+      "email": "Admin@gmail.com",
+      "password_hash": "$2b$12$kb.ZODTu/MInKJWLX.44dOW7.XKBT0.90kRhJB8BsgLUROeQkPrUe",
+      "roles": [
+        "client"
+      ],
+      "name": "Adminn",
+      "avatar_url": null,
+      "preferences": {
+        "language": "es",
+        "notifications": true
+      }
+    },
+    {
+      "id": 4,
+      "username": "benjaminn",
+      "email": "benjamin.an.ro.se@gmail.com",
+      "password_hash": "$2b$12$VNayQciX6Cnkfiru2tcoiu3GSVZoJxXMHHbZt40vHs2Gd9HYBdGPW",
+      "roles": [
+        "client"
+      ],
+      "name": "benjaminn",
+      "avatar_url": null,
+      "preferences": {
+        "language": "es",
+        "notifications": true
+      }
+    },
+    {
+      "id": 5,
+      "username": "adminnn",
+      "email": "adminnn@gmail.com",
+      "password_hash": "$2b$12$xHbQ5CF6uEuLExJs/0cfa.792ua81iuJgm4aYBbnUF89Tkf/I0kvy",
+      "roles": [
+        "client"
+      ],
+      "name": "adminnn",
+      "avatar_url": null,
+      "preferences": {
+        "language": "es",
+        "notifications": true
+      }
+    },
+    {
+      "id": 6,
+      "username": "Yamikugo",
+      "email": "lll@fgh.com",
+      "password_hash": "$2b$12$vGJhhDfGcto41mwQ73yYk.JNMOCveHIbNFZqc0FXcx3pNk9UWfz.e",
+      "roles": [
+        "client"
+      ],
+      "name": "Yamikugo",
+      "avatar_url": null,
+      "preferences": {
+        "language": "es",
+        "notifications": true
+      }
+    },
+    {
+      "id": 7,
+      "username": "nuevousuario",
+      "email": "nuevo@echovibe.com",
+      "password_hash": "$2b$12$WnMru8oMmMiwHhS/jx/oe.b6rQ1DSxVv85QZ4MMWtjk9jiE5J76Eu",
+      "roles": [
+        "client"
+      ],
+      "name": "nuevousuario",
+      "avatar_url": null,
+      "preferences": {
+        "language": "es",
+        "notifications": true
+      }
+    },
+    {
+      "id": 8,
+      "username": "nuevoUsuarioasd",
+      "email": "nuevo@test.comas",
+      "password_hash": "$2b$12$DjD9IDEXbx5HNHNR1TBIReAM48ljX3Cr7slkYJLr3vpeGkoUvvXFO",
+      "roles": [
+        "client"
+      ],
+      "name": "nuevoUsuarioasd",
+      "avatar_url": null,
+      "preferences": {
+        "language": "es",
+        "notifications": true
+      }
+    }
+  ]
+}

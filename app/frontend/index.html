@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>EchoVibe 🎶</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0d0d0f;
+      --card: #1a1a1d;
+      --card-hover: #222226;
+      --text: #e6e6e6;
+      --text-light: #b8b8b8;
+      --border: #2b2b2f;
+      --primary: #9b8cff;
+      --primary-dark: #7b6dd6;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      margin: 0;
+      padding: 0;
+      color: var(--text);
+    }
+
+    header {
+      background: var(--card);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 0 25px rgba(0,0,0,0.35);
+    }
+
+    header h1 { font-size: 28px; margin: 0; font-weight: 800; }
+
+    .logout {
+      padding: 10px 18px;
+      background: var(--primary);
+      border: none;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    main {
+      padding: 40px;
+      max-width: 700px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 35px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 25px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 22px rgba(0,0,0,0.25);
+      transition: 0.3s;
+    }
+
+    .card:hover { transform: translateY(-4px); background: var(--card-hover); }
+
+    .result-box {
+      max-height: 250px;
+      overflow-y: auto;
+      background: #141416;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      color: var(--text-light);
+      font-size: 14px;
+    }
+
+    input {
+      padding: 12px;
+      width: 100%;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      background: #141416;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    audio { width: 100%; margin-top: 10px; }
+
+    .song-item {
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .song-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-light);
+    }
+
+    .song-item button {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #222226;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .song-item button:hover {
+      background: #2c2c30;
+    }
+
+    .player-controls {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .player-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .player-buttons button {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #222226;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .player-buttons button:hover {
+      background: #2c2c30;
+    }
+
+    .player-timeline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    #progressBar { flex: 1; }
+
+    .player-volume {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .noti {
+      background: #1f1f22;
+      color: #fff;
+      border: 1px solid #444;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      font-size: 14px;
+    }
+    .noti button {
+      background: #333;
+      border: 1px solid #555;
+      padding: 6px 10px;
+      color: #ddd;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+    .noti button:hover { background: #555; }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>🎶 EchoVibe</h1>
+    <button id="logoutBtn" class="logout">🚪 Cerrar sesión</button>
+
+    <div id="stationNotifications"
+         style="position: fixed; top: 20px; right: 20px; width: 260px; z-index: 9999;">
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- ==================== USUARIOS ==================== -->
+    <section class="card">
+      <h2>👤 Usuarios</h2>
+      <button onclick="loadUsers()">Listar Usuarios</button>
+      <div id="users" class="result-box"></div>
+    </section>
+
+
+    <!-- ==================== CANCIONES ==================== -->
+    <section class="card">
+      <h2>🎵 Canciones</h2>
+
+      <button onclick="loadSongs()">Cargar Canciones</button>
+      <div id="songs" class="result-box" style="margin-top: 15px;"></div>
+
+      <hr style="opacity: .3; margin: 20px 0;">
+
+      <h3>▶ Reproduciendo ahora</h3>
+      <p id="nowPlaying" style="color: var(--text-light);">🎧 Nada reproduciéndose...</p>
+
+      <!-- Player -->
+      <div class="player-controls">
+        <div class="player-buttons">
+          <button id="btnPrev">⏮ Anterior</button>
+          <button id="btnPlayPause">▶️ Play</button>
+          <button id="btnStop">⏹ Stop</button>
+          <button id="btnNext">⏭ Siguiente</button>
+        </div>
+
+        <div class="player-timeline">
+          <span id="currentTime">0:00</span>
+          <input type="range" id="progressBar" min="0" value="0" step="0.1">
+          <span id="duration">0:00</span>
+        </div>
+
+        <div class="player-volume">
+          <span>🔊</span>
+          <input type="range" id="volumeControl" min="0" max="1" step="0.01" value="1">
+        </div>
+      </div>
+
+      <div id="playerError" style="margin-top: 8px; font-size: 13px; color: #ff6b6b;"></div>
+
+      <audio id="audioPlayer">
+        Tu navegador no soporta audio HTML5.
+      </audio>
+    </section>
+
+
+ 
+    <!-- Crear Playlist -->
+    <section class="card">
+      <h2>➕ Crear Playlist</h2>
+      <form id="createPlaylistForm">
+        <input type="text" id="playlistName" placeholder="Nombre de la playlist" required />
+        <button type="submit">Crear</button>
+      </form>
+      <div id="createPlaylistResult" class="result-box"></div>
+    </section>
+<!-- Listado de playlists -->
+<section class="card">
+  <h2>📂 Playlists</h2>
+  <button onclick="loadPlaylists()">Listar playlists</button>
+  <div id="playlists" class="result-box"></div>
+</section>
+
+    <!-- Canciones dentro de playlist -->
+    <section class="card">
+      <h2>🎼 Canciones de la Playlist</h2>
+      <div id="playlistSongs" class="result-box"></div>
+    </section>
+
+
+  </main>
+
+
+  <!-- ==================== HISTORIAL ==================== -->
+  <section class="card" style="max-width: 700px; margin: 40px auto;">
+    <h2>🕒 Historial de Reproducción</h2>
+    <button onclick="loadHistory()">Cargar historial</button>
+    <div id="history" class="result-box"></div>
+
+    <hr style="opacity: .3; margin: 20px 0;">
+
+    <button onclick="clearHistory()"
+            style="background:#7b2d2d; border:1px solid #a33; color:white;">
+      🗑 Borrar historial completo
+    </button>
+  </section>
+
+
+  <!-- Scripts -->
+  <script src="/static/js/main.js"></script>
+  <script src="/static/js/users.js"></script>
+  <script src="/static/js/songs.js"></script>
+  <script src="/static/js/playlists.js"></script>
+  <script src="/static/js/history.js"></script>
+  <script src="/static/js/stations.js"></script>
+
+  <!-- Modal agregar a playlist -->
+<div id="addToPlaylistModal" 
+     style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6);
+     backdrop-filter: blur(3px); padding-top:120px; text-align:center;">
+
+  <div style="background:#1a1a1d; padding:20px; width:300px; margin:auto; border-radius:12px;">
+    <h3>Agregar a Playlist</h3>
+
+    <select id="playlistSelect" 
+            style="width:100%; padding:10px; border-radius:8px; margin-bottom:12px;
+                   background:#141416; border:1px solid #333; color:white;">
+    </select>
+
+    <button id="btnConfirmAdd" 
+            style="padding:10px 15px; background:#9b8cff; border:none; 
+                   border-radius:8px; color:white; width:100%;">
+      Agregar
+    </button>
+
+    <button onclick="closeAddToPlaylistModal()" 
+            style="margin-top:8px; padding:8px 12px; width:100%; 
+                   background:#333; border:1px solid #444; border-radius:8px; color:#ddd;">
+      Cancelar
+    </button>
+  </div>
+</div>
+
+
+</body>
+</html>
